@@ -1,0 +1,13 @@
+node_modules
+test
+deploy
+.git
+.gitignore
+.env
+README.md
+Dockerfile
+.dockerignore
+Procfile
+ecosystem.config.cjs
+render.yaml
+burmaldiloq4d-vercel.zip

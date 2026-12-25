@@ -1,0 +1,14 @@
+# Blueprint для Render: https://render.com/docs/blueprint-spec
+# Подключи репозиторий/папку проекта в Render → New → Blueprint.
+# Render сам передаст PORT через переменную окружения; сервер её уже читает.
+services:
+  - type: web
+    name: burmaldiloq4d
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production

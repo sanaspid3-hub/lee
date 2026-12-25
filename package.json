@@ -1,0 +1,22 @@
+{
+  "name": "burmaldiloq4d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Игровая платформа для друзей: лобби по коду и мини-игры в реальном времени",
+  "main": "local-server.js",
+  "scripts": {
+    "start": "node local-server.js",
+    "dev": "node --watch local-server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

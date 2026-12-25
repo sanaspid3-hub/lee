@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="burmaldiloq4d.com — платформа для игр с друзьями по коду лобби. Гонка и Клик-дуэль в реальном времени.">
+  <title>burmaldiloq4d.com — игры с друзьями по коду</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--lime" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--violet" aria-hidden="true"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <header class="site-header">
+    <div class="brand" aria-label="burmaldiloq4d.com">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <rect width="48" height="48" rx="14" fill="#b8ff3d"/>
+          <path d="M27.5 5.5 11 27.5h10.5L19 42.5l17-23H25.5l2-14Z" fill="#080b12"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">BURMALDILOQ4D</span>
+        <span class="brand__tld">.COM</span>
+      </span>
+    </div>
+
+    <div id="connection-status" class="connection-status" role="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="connection-text">подключение…</span>
+    </div>
+  </header>
+
+  <main id="app" class="app">
+
+    <!-- ================= ГЛАВНАЯ ================= -->
+    <section id="screen-landing" class="screen screen--landing">
+      <div class="landing-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> ИГРЫ С ДРУЗЬЯМИ ПО КОДУ</p>
+          <h1 class="hero-title">
+            Собери своих.<br>
+            <span class="text-lime">Один код</span> — общий хаос.
+          </h1>
+          <p class="hero-lead">
+            Создавай лобби, кидай код друзьям и запускай быстрые мини-игры.
+            Без регистрации, установок и лишних кнопок.
+          </p>
+
+          <div class="hero-chips" aria-label="Особенности">
+            <span class="chip">2 мини-игры</span>
+            <span class="chip">до 8 игроков</span>
+            <span class="chip">real-time</span>
+            <span class="chip">без регистрации</span>
+          </div>
+
+          <div class="hero-games" aria-label="Доступные игры">
+            <article class="mini-game-card">
+              <div class="mini-game-card__icon mini-game-card__icon--race" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <path d="M8 39c0-5 3-8 8-9l7-11c2-3 5-5 9-5h10c4 0 7 2 9 5l5 8 5 2c3 1 5 4 5 7v5c0 2-2 4-4 4h-4a7 7 0 0 1-14 0H26a7 7 0 0 1-14 0h-1c-2 0-3-2-3-4v-2Z" fill="currentColor"/>
+                  <path d="M25 21h11v9H19l6-9Zm15 0h4c2 0 4 1 5 3l4 6H40v-9Z" fill="#0b1018"/>
+                  <circle cx="19" cy="45" r="5" fill="#0b1018"/><circle cx="45" cy="45" r="5" fill="#0b1018"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Гонка</h3>
+                <p>Жми газ, береги нитро и первым пересеки финиш. До 8 машин на трассе.</p>
+              </div>
+            </article>
+
+            <article class="mini-game-card">
+              <div class="mini-game-card__icon mini-game-card__icon--duel" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="5"/>
+                  <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="5"/>
+                  <circle cx="32" cy="32" r="4" fill="currentColor"/>
+                  <path d="M32 4v10M32 50v10M4 32h10M50 32h10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Клик-дуэль</h3>
+                <p>Мишень появляется в случайном месте. Кто кликнул быстрее — забирает очко.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="entry-card card">
+          <div class="entry-card__head">
+            <span class="entry-card__step">01</span>
+            <div>
+              <h2>Залетай в игру</h2>
+              <p>Придумай ник — его увидят остальные игроки.</p>
+            </div>
+          </div>
+
+          <form id="landing-form" novalidate>
+            <label class="field">
+              <span class="field__label">Твоё имя</span>
+              <input id="name-input" class="input" type="text" name="name" maxlength="16"
+                     placeholder="Например, Бурмалда" autocomplete="nickname" required>
+            </label>
+
+            <button id="create-btn" class="btn btn--primary btn--xl btn--block" type="submit">
+              <span>Создать лобби</span>
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="divider"><span>или войди по коду</span></div>
+
+            <label class="field">
+              <span class="field__label">Код лобби</span>
+              <input id="code-input" class="input input--code" type="text" name="code" maxlength="5"
+                     placeholder="ABC12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            </label>
+
+            <button id="join-btn" class="btn btn--secondary btn--xl btn--block" type="button">
+              <span>Войти в лобби</span>
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 5h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-4M10 8l4 4-4 4M14 12H4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <p id="landing-error" class="form-error" role="alert" hidden></p>
+          </form>
+
+          <p class="entry-card__note">Создатель лобби выбирает игру и запускает раунд, когда все готовы.</p>
+        </div>
+      </div>
+
+      <div class="landing-steps" aria-label="Как это работает">
+        <div class="step-card">
+          <span class="step-card__num">01</span>
+          <h3>Создай лобби</h3>
+          <p>Введи имя и получи пятизначный код комнаты.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-card__num">02</span>
+          <h3>Позови друзей</h3>
+          <p>Скинь код или ссылку-приглашение в чат.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-card__num">03</span>
+          <h3>Жми «Готов»</h3>
+          <p>Когда все готовы, создатель запускает игру.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ЛОББИ ================= -->
+    <section id="screen-lobby" class="screen" hidden>
+      <div class="lobby-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot"></span> КОМНАТА ОЖИДАНИЯ</p>
+          <h2 class="screen-title">Твоё лобби</h2>
+        </div>
+        <div class="code-panel">
+          <div class="code-panel__label">Код лобби</div>
+          <div id="lobby-code" class="code-panel__code">-----</div>
+          <div class="code-panel__actions">
+            <button id="copy-code-btn" class="btn btn--ghost btn--sm" type="button">Скопировать код</button>
+            <button id="copy-link-btn" class="btn btn--ghost btn--sm" type="button">Ссылка</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lobby-grid">
+        <div class="lobby-main">
+          <section class="card players-card">
+            <div class="card__head">
+              <div>
+                <h3>Игроки</h3>
+                <p class="card__sub">Создатель отмечен короной. Старт — когда готовы все.</p>
+              </div>
+              <span id="players-count" class="counter">1 / 8</span>
+            </div>
+            <div id="players-list" class="players-list"></div>
+          </section>
+
+          <section class="card game-select-card">
+            <div class="card__head">
+              <div>
+                <h3>Мини-игра</h3>
+                <p id="game-lock-hint" class="card__sub">Игру выбирает создатель лобби.</p>
+              </div>
+              <span id="game-selected-badge" class="badge badge--muted">не выбрана</span>
+            </div>
+
+            <div id="game-options" class="game-options">
+              <button class="game-option" type="button" data-game-id="race">
+                <span class="game-option__icon game-option__icon--race" aria-hidden="true">
+                  <svg viewBox="0 0 64 64">
+                    <path d="M8 39c0-5 3-8 8-9l7-11c2-3 5-5 9-5h10c4 0 7 2 9 5l5 8 5 2c3 1 5 4 5 7v5c0 2-2 4-4 4h-4a7 7 0 0 1-14 0H26a7 7 0 0 1-14 0h-1c-2 0-3-2-3-4v-2Z" fill="currentColor"/>
+                    <path d="M25 21h11v9H19l6-9Zm15 0h4c2 0 4 1 5 3l4 6H40v-9Z" fill="#0b1018"/>
+                    <circle cx="19" cy="45" r="5" fill="#0b1018"/><circle cx="45" cy="45" r="5" fill="#0b1018"/>
+                  </svg>
+                </span>
+                <span class="game-option__body">
+                  <span class="game-option__title">Гонка</span>
+                  <span class="game-option__desc">Газ, тормоз и нитро. Первый на финише забирает всё.</span>
+                  <span class="game-option__meta">2–8 игроков · ~10 секунд</span>
+                </span>
+                <span class="game-option__check" aria-hidden="true"></span>
+              </button>
+
+              <button class="game-option" type="button" data-game-id="clickduel">
+                <span class="game-option__icon game-option__icon--duel" aria-hidden="true">
+                  <svg viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="5"/>
+                    <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="5"/>
+                    <circle cx="32" cy="32" r="4" fill="currentColor"/>
+                    <path d="M32 4v10M32 50v10M4 32h10M50 32h10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="game-option__body">
+                  <span class="game-option__title">Клик-дуэль</span>
+                  <span class="game-option__desc">Успей кликнуть по мишени раньше соперников. До 7 очков.</span>
+                  <span class="game-option__meta">2–8 игроков · до 60 секунд</span>
+                </span>
+                <span class="game-option__check" aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="lobby-side">
+          <section class="card ready-card">
+            <h3>Готовность</h3>
+            <p id="lobby-status" class="ready-card__status">Отметь готовность, когда будешь на месте.</p>
+
+            <button id="ready-btn" class="btn btn--primary btn--xl btn--block" type="button">Я готов</button>
+
+            <div id="host-controls" class="host-controls" hidden>
+              <button id="start-btn" class="btn btn--accent btn--xl btn--block" type="button" disabled>Старт</button>
+              <p id="start-hint" class="hint">Выбери игру, дождись второго игрока и готовности всех.</p>
+            </div>
+
+            <p id="wait-host" class="hint hint--center" hidden>Ждём, пока создатель выберет игру и запустит раунд.</p>
+          </section>
+
+          <button id="leave-btn" class="btn btn--danger-ghost btn--block" type="button">Выйти из лобби</button>
+
+          <div class="lobby-tip">
+            <strong>Подсказка</strong>
+            <p>Скинь друзьям код комнаты. Они вводят его на главной вместе со своим именем.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= ИГРА ================= -->
+    <section id="screen-game" class="screen screen--game" hidden>
+      <div class="game-top">
+        <div class="game-top__info">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> ИДЁТ РАУНД</p>
+          <h2 id="game-title" class="screen-title">Мини-игра</h2>
+        </div>
+        <div class="game-top__actions">
+          <span class="room-chip">Комната <strong id="game-room-code">-----</strong></span>
+          <button id="game-leave-btn" class="btn btn--danger-ghost btn--sm" type="button">Выйти</button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="game-stage">
+            <canvas id="game-canvas" width="1000" height="600" aria-label="Игровое поле">
+              Твой браузер не поддерживает canvas.
+            </canvas>
+          </div>
+          <div id="game-controls" class="game-controls"></div>
+          <p id="game-hint" class="game-hint"></p>
+        </div>
+        <aside id="game-hud" class="game-hud" aria-live="off"></aside>
+      </div>
+    </section>
+
+    <!-- ================= РЕЗУЛЬТАТЫ ================= -->
+    <section id="screen-results" class="screen screen--results" hidden>
+      <div class="results-card card">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow__dot"></span> РАУНД ЗАВЕРШЁН</p>
+        <div id="results-icon" class="results-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <path d="M20 8h24v10c0 9-5 16-12 18-7-2-12-9-12-18V8Z" fill="currentColor"/>
+            <path d="M20 12h-8v4c0 6 3 10 9 11M44 12h8v4c0 6-3 10-9 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 36v10M22 54h20M26 46h12v8H26z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 id="results-title" class="results-title">Игра окончена</h2>
+        <p id="results-subtitle" class="results-subtitle"></p>
+
+        <div id="results-list" class="results-list"></div>
+
+        <div class="results-actions">
+          <button id="return-lobby-btn" class="btn btn--primary btn--xl btn--block" type="button">Вернуться в лобби</button>
+          <p class="hint hint--center">Кнопка вернёт в лобби всех игроков комнаты.</p>
+          <button id="results-leave-btn" class="btn btn--danger-ghost btn--block" type="button">Выйти из лобби</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>burmaldiloq4d.com</span>
+    <span class="site-footer__dot">•</span>
+    <span>игры для своих, без регистрации</span>
+  </footer>
+
+  <!-- Клиент Socket.IO лежит локально: на Vercel его отдаёт CDN, а не функция -->
+  <script src="/vendor/socket.io.min.js"></script>
+  <script src="/games/race.js"></script>
+  <script src="/games/clickduel.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
