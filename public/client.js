@@ -155,6 +155,12 @@
 
   function emitAck(event, payload) {
     return new Promise((resolve) => {
+      // Если соединения нет, не ждём 8 секунд, а сразу говорим, что делать.
+      if (!socket.connected) {
+        resolve({ ok: false, error: 'Нет связи с сервером. Обнови страницу (Ctrl+F5) и попробуй снова.' });
+        return;
+      }
+
       let finished = false;
       const timer = window.setTimeout(() => {
         if (finished) return;

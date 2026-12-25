@@ -42,7 +42,13 @@ function createServer() {
     res.json({ ok: true, lobbies: lobbies.size, uptime: Math.round(process.uptime()) });
   });
 
-  app.use(express.static(path.join(__dirname, 'public')));
+  // no-cache заставляет браузер перепроверять JS/CSS при каждом запуске,
+  // чтобы после обновления проекта не оставалась старая версия страницы.
+  app.use(express.static(path.join(__dirname, 'public'), {
+    setHeaders(res) {
+      res.setHeader('Cache-Control', 'no-cache');
+    },
+  }));
 
   function close() {
     stopAllGameLoops();
