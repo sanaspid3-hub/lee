@@ -677,7 +677,7 @@
     setConnection(false, 'нет связи');
     if (!state.connectErrorShown) {
       state.connectErrorShown = true;
-      toast('Не удалось подключиться к серверу. Проверь, что он запущен.', 'error');
+      toast('Не удалось подключиться к серверу. Проверь интернет и обнови страницу.', 'error');
     }
   });
 

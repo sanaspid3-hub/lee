@@ -106,7 +106,14 @@ package.json, package-lock.json
 vercel.json
 ```
 
-Проще всего загрузить готовый архив **`burmaldiloq4d-github.zip`** (создаётся рядом с проектом) или перетащить всё содержимое папки в веб-интерфейс GitHub: **Add file → Upload files**. GitHub сохранит вложенные папки. Файлы `Dockerfile`, `render.yaml`, `Procfile`, `deploy/`, `test/`, `README.md` можно загрузить тоже — они не мешают Vercel.
+Проще всего загрузить готовый архив **`D:\lows\burmaldiloq4d-github.zip`**: распакуй его в отдельную папку и перетащи всё её содержимое в веб-интерфейс GitHub (**Add file → Upload files**). GitHub сохранит вложенные папки. В архиве нет `node_modules` — только исходники. Файлы `Dockerfile`, `render.yaml`, `Procfile`, `deploy/`, `test/`, `README.md` тоже можно загрузить — они не мешают Vercel.
+
+Если умеешь пользоваться git, в папке проекта уже создан репозиторий с готовым коммитом: создай на GitHub пустой репозиторий (без README) и выполни в `D:\lows\burmaldiloq4d.com`:
+
+```bash
+git remote add origin https://github.com/<твой-логин>/<имя-репозитория>.git
+git push -u origin main
+```
 
 > Нельзя загружать только отдельные файлы без папок `api/`, `public/`, `src/`: без них сайт на Vercel не заработает (именно поэтому старая версия отдавала ошибку 500).
 
