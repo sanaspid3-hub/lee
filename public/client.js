@@ -2,12 +2,12 @@
 (function () {
   'use strict';
 
-  // Один и тот же путь работает локально и на Vercel: там функция доступна
-  // по /api/socket-io, а Vercel срезает префикс перед передачей в Socket.IO.
+  // Один и тот же путь работает локально и на Vercel: функция доступна
+  // ровно по /api/socket-io, и Socket.IO обслуживает запросы /api/socket-io/?EIO=4...
   // Только WebSocket — обязательное требование Vercel Functions для realtime.
   const socket = io({
     autoConnect: true,
-    path: '/api/socket-io/socket.io',
+    path: '/api/socket-io',
     transports: ['websocket'],
     reconnection: true,
     reconnectionDelay: 500,

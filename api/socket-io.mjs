@@ -1,10 +1,11 @@
 /**
  * WebSocket-функция для Vercel.
  *
- * Vercel вызывает её по адресу /api/socket-io и срезает префикс /api/socket-io,
- * поэтому внутри функции Socket.IO работает с обычным путём /socket.io.
- * Клиент (public/client.js) подключается к path: '/api/socket-io/socket.io'
- * только через WebSocket — Vercel Functions не поддерживают HTTP long-polling.
+ * Vercel вызывает её ровно по адресу /api/socket-io (вложенные пути вроде
+ * /api/socket-io/socket.io платформа не маршрутизирует — проверено на деплое).
+ * Поэтому Socket.IO и клиент используют один и тот же путь /api/socket-io:
+ * браузер шлёт /api/socket-io/?EIO=4&transport=websocket, а Vercel передаёт
+ * этот запрос функции. Только WebSocket — HTTP long-polling на Vercel не нужен.
  *
  * Лобби хранятся в памяти инстанса функции. Это ок для игры с друзьями,
  * но на бесплатном тарифе Vercel соединение живёт до 300 секунд (лимит функции).
@@ -24,7 +25,7 @@ const httpServer = http.createServer((request, response) => {
 });
 
 attachLobbyServer(httpServer, {
-  path: '/socket.io',
+  path: '/api/socket-io',
   serveClient: false,
 });
 

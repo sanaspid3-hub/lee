@@ -19,8 +19,9 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 
 // Единый путь Socket.IO для локального сервера и Vercel.
-// На Vercel префикс /api/socket-io срезается платформой, поэтому внутри функции путь /socket.io.
-const SOCKET_PATH = '/api/socket-io/socket.io';
+// На Vercel функция доступна ровно по /api/socket-io (без вложенных путей),
+// поэтому Socket.IO работает прямо на этом адресе: /api/socket-io/?EIO=4...
+const SOCKET_PATH = '/api/socket-io';
 
 function createServer() {
   const app = express();
